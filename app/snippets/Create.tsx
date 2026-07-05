@@ -1,14 +1,162 @@
-import React from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { createSnippet } from "@/services/snippet.service";
+import { Picker } from "@react-native-picker/picker";
+import { router } from "expo-router";
+import React, { useState } from "react";
+import {
+  Alert,
+  Button,
+  StyleSheet,
+  Switch,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 const Create = () => {
+  const [title, setTitle] = useState("");
+  const [language, setLanguage] = useState("");
+  const [tags, setTags] = useState("");
+  const [code, setCode] = useState("");
+  const [favorite, setFavorite] = useState(false);
+
+  const handleSave = () => {
+    if (!title.trim()) {
+      Alert.alert("Validation Error", "Please enter a title.");
+      return;
+    }
+
+    if (!language) {
+      Alert.alert("Validation Error", "Please select a language.");
+      return;
+    }
+
+    if (!code.trim()) {
+      Alert.alert("Validation Error", "Please enter some code.");
+      return;
+    }
+
+    createSnippet({
+      title: title.trim(),
+      code: code.trim(),
+      language,
+      tags: tags
+        .split(",")
+        .map((tag) => tag.trim())
+        .filter((tag) => tag.length > 0),
+      favorite,
+    });
+
+    router.back();
+  };
+
   return (
-    <View>
-      <Text>Create</Text>
-    </View>
+    <SafeAreaView style={styles.container}>
+      <Text style={styles.heading}>Create Snippet</Text>
+
+      <Text style={styles.label}>Title</Text>
+      <TextInput
+        placeholder="Enter snippet title"
+        value={title}
+        onChangeText={setTitle}
+        style={styles.input}
+      />
+
+      <Text style={styles.label}>Language</Text>
+
+      <View style={styles.pickerContainer}>
+        <Picker
+          selectedValue={language}
+          onValueChange={(itemValue) => setLanguage(itemValue)}
+        >
+          <Picker.Item label="Select Language" value="" />
+          <Picker.Item label="JavaScript" value="JavaScript" />
+          <Picker.Item label="TypeScript" value="TypeScript" />
+          <Picker.Item label="Python" value="Python" />
+          <Picker.Item label="Java" value="Java" />
+          <Picker.Item label="C" value="C" />
+          <Picker.Item label="C++" value="C++" />
+          <Picker.Item label="C#" value="C#" />
+          <Picker.Item label="Go" value="Go" />
+          <Picker.Item label="Rust" value="Rust" />
+          <Picker.Item label="Kotlin" value="Kotlin" />
+          <Picker.Item label="Swift" value="Swift" />
+          <Picker.Item label="PHP" value="PHP" />
+          <Picker.Item label="HTML" value="HTML" />
+          <Picker.Item label="CSS" value="CSS" />
+          <Picker.Item label="SQL" value="SQL" />
+        </Picker>
+      </View>
+
+      <Text style={styles.label}>Tags</Text>
+      <TextInput
+        placeholder="react, hooks, expo"
+        value={tags}
+        onChangeText={setTags}
+        style={styles.input}
+      />
+
+      <Text style={styles.label}>Code</Text>
+      <TextInput
+        placeholder="Paste or type your code here..."
+        value={code}
+        onChangeText={setCode}
+        multiline
+        textAlignVertical="top"
+        style={[styles.input, styles.codeInput]}
+      />
+
+      <View style={styles.switchContainer}>
+        <Text style={styles.label}>Favorite</Text>
+        <Switch value={favorite} onValueChange={setFavorite} />
+      </View>
+
+      <Button title="Save Snippet" onPress={handleSave} />
+    </SafeAreaView>
   );
 };
 
 export default Create;
 
-const styles = StyleSheet.create({});
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 16,
+  },
+  heading: {
+    fontSize: 28,
+    fontWeight: "bold",
+    marginBottom: 24,
+  },
+  label: {
+    fontSize: 16,
+    fontWeight: "600",
+    marginBottom: 8,
+    marginTop: 12,
+  },
+  input: {
+    borderWidth: 1,
+    borderColor: "#D1D5DB",
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    fontSize: 16,
+  },
+  codeInput: {
+    height: 180,
+    marginBottom: 20,
+  },
+  switchContainer: {
+    marginVertical: 20,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  pickerContainer: {
+    borderWidth: 1,
+    borderColor: "#D1D5DB",
+    borderRadius: 10,
+    marginBottom: 10,
+    overflow: "hidden",
+  },
+});
