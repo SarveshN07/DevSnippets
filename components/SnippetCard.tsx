@@ -1,3 +1,4 @@
+import { Colors } from "@/constants/Colors";
 import { Snippet } from "@/types/snippet";
 import { Ionicons } from "@expo/vector-icons";
 import React from "react";
@@ -7,30 +8,33 @@ type SnippetCardProps = {
   snippet: Snippet;
   onPress: () => void;
   onFavoritePress: () => void;
+  theme?: "light" | "dark";
 };
 
 const SnippetCard = ({
   snippet,
   onPress,
   onFavoritePress,
+  theme = "light",
 }: SnippetCardProps) => {
+  const colors = Colors[theme];
   return (
-    <Pressable style={styles.card} onPress={onPress}>
+    <Pressable style={[styles.card, { backgroundColor: colors.card }]} onPress={onPress}>
       <View style={styles.header}>
-        <Text style={styles.title}>{snippet.title}</Text>
+        <Text style={[styles.title, { color: colors.text }]}>{snippet.title}</Text>
 
         <Pressable onPress={onFavoritePress}>
           <Ionicons
             name={snippet.favorite ? "heart" : "heart-outline"}
             size={24}
-            color={snippet.favorite ? "red" : "gray"}
+            color={snippet.favorite ? "red" : colors.secondary}
           />
         </Pressable>
       </View>
 
-      <Text style={styles.language}>{snippet.language}</Text>
+      <Text style={[styles.language, { color: colors.secondary }]}>{snippet.language}</Text>
 
-      <Text numberOfLines={2} style={styles.code}>
+      <Text numberOfLines={2} style={[styles.code, { color: colors.text }]}>
         {snippet.code}
       </Text>
 

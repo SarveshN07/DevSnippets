@@ -1,3 +1,4 @@
+import { Colors } from "@/constants/Colors";
 import { Ionicons } from "@expo/vector-icons";
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
@@ -5,16 +6,18 @@ import { StyleSheet, Text, View } from "react-native";
 type EmptyListProps = {
   title: string;
   message: string;
+  theme?: "light" | "dark";
 };
 
-const EmptyList = ({ title, message }: EmptyListProps) => {
+const EmptyList = ({ title, message, theme = "light" }: EmptyListProps) => {
+  const colors = Colors[theme];
   return (
     <View style={styles.container}>
-      <Ionicons name="document-text-outline" size={70} color="#BDBDBD" />
+      <Ionicons name="document-text-outline" size={70} color={colors.secondary} />
 
-      <Text style={styles.title}>{title}</Text>
+      <Text style={[styles.title, { color: colors.text }]}>{title}</Text>
 
-      <Text style={styles.message}>{message}</Text>
+      <Text style={[styles.message, { color: colors.secondary }]}>{message}</Text>
     </View>
   );
 };

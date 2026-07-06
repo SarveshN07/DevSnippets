@@ -1,5 +1,7 @@
 import EmptyList from "@/components/EmptyList";
 import SnippetCard from "@/components/SnippetCard";
+import { Colors } from "@/constants/Colors";
+import { useTheme } from "@/context/ThemeContext";
 import {
   getAllSnippets,
   searchSnippets,
@@ -20,6 +22,8 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const Home = () => {
+  const { theme } = useTheme();
+  const colors = Colors[theme];
   const [snippets, setSnippets] = useState<Snippet[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -43,15 +47,16 @@ const Home = () => {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
       <View style={styles.content}>
-        <Text style={styles.title}>My Snippets</Text>
+        <Text style={[styles.title, { color: colors.text }]}>My Snippets</Text>
 
         <TextInput
           placeholder="Search snippets..."
+          placeholderTextColor={colors.secondary}
           value={searchQuery}
           onChangeText={handleSearch}
-          style={styles.searchInput}
+          style={[styles.searchInput, { borderColor: colors.secondary, backgroundColor: colors.card, color: colors.text }]}
         />
 
         <FlatList
@@ -61,11 +66,13 @@ const Home = () => {
             <EmptyList
               title="No Snippets Yet"
               message="Tap The Add Button to create your first snippet"
+              theme={theme}
             />
           }
           renderItem={({ item }) => (
             <SnippetCard
               snippet={item}
+              theme={theme}
               onPress={() => {
                 router.push(`/snippets/${item.id}`);
               }}

@@ -1,3 +1,5 @@
+import { Colors } from "@/constants/Colors";
+import { useTheme } from "@/context/ThemeContext";
 import { getSnippetById, updateSnippet } from "@/services/snippet.service";
 import { Picker } from "@react-native-picker/picker";
 import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
@@ -16,6 +18,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 const EditSnippet = () => {
   const { id } = useLocalSearchParams<{ id: string }>();
   console.log(id);
+  const { theme } = useTheme();
+  const colors = Colors[theme];
   const [title, setTitle] = useState("");
   const [language, setLanguage] = useState("");
   const [tags, setTags] = useState("");
@@ -73,18 +77,24 @@ const EditSnippet = () => {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
-      <Text style={styles.heading}>Edit Snippet</Text>
+    <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
+      <Text style={[styles.heading, { color: colors.text }]}>Edit Snippet</Text>
 
-      <Text style={styles.label}>Title</Text>
-      <TextInput style={styles.input} value={title} onChangeText={setTitle} />
+      <Text style={[styles.label, { color: colors.text }]}>Title</Text>
+      <TextInput
+        style={[styles.input, { backgroundColor: colors.card, color: colors.text, borderColor: colors.secondary }]}
+        value={title}
+        onChangeText={setTitle}
+      />
 
-      <Text style={styles.label}>Language</Text>
+      <Text style={[styles.label, { color: colors.text }]}>Language</Text>
 
-      <View style={styles.pickerContainer}>
+      <View style={[styles.pickerContainer, { borderColor: colors.secondary, backgroundColor: colors.card }]}>
         <Picker
           selectedValue={language}
           onValueChange={(value) => setLanguage(value)}
+          style={{ color: colors.text }}
+          dropdownIconColor={colors.secondary}
         >
           <Picker.Item label="Select Language" value="" />
           <Picker.Item label="JavaScript" value="JavaScript" />
@@ -105,12 +115,16 @@ const EditSnippet = () => {
         </Picker>
       </View>
 
-      <Text style={styles.label}>Tags</Text>
-      <TextInput style={styles.input} value={tags} onChangeText={setTags} />
-
-      <Text style={styles.label}>Code</Text>
+      <Text style={[styles.label, { color: colors.text }]}>Tags</Text>
       <TextInput
-        style={[styles.input, styles.codeInput]}
+        style={[styles.input, { backgroundColor: colors.card, color: colors.text, borderColor: colors.secondary }]}
+        value={tags}
+        onChangeText={setTags}
+      />
+
+      <Text style={[styles.label, { color: colors.text }]}>Code</Text>
+      <TextInput
+        style={[styles.input, styles.codeInput, { backgroundColor: colors.card, color: colors.text, borderColor: colors.secondary }]}
         value={code}
         onChangeText={setCode}
         multiline
@@ -118,7 +132,7 @@ const EditSnippet = () => {
       />
 
       <View style={styles.switchContainer}>
-        <Text style={styles.label}>Favorite</Text>
+        <Text style={[styles.label, { color: colors.text }]}>Favorite</Text>
         <Switch value={favorite} onValueChange={setFavorite} />
       </View>
 

@@ -1,12 +1,19 @@
 import TabBarIcon from "@/components/TabBarIcon";
+import { Colors } from "@/constants/Colors";
+import { useTheme } from "@/context/ThemeContext";
 import { Tabs } from "expo-router";
 import React from "react";
 
 export default function TabLayout() {
+  const { theme } = useTheme();
+  const colors = Colors[theme];
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
+        tabBarStyle: { backgroundColor: colors.card },
+        tabBarActiveTintColor: colors.primary,
+        tabBarInactiveTintColor: colors.secondary,
       }}
     >
       <Tabs.Screen

@@ -1,3 +1,5 @@
+import { Colors } from "@/constants/Colors";
+import { useTheme } from "@/context/ThemeContext";
 import { createSnippet } from "@/services/snippet.service";
 import { Picker } from "@react-native-picker/picker";
 import { router } from "expo-router";
@@ -14,6 +16,8 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const Create = () => {
+  const { theme } = useTheme();
+  const colors = Colors[theme];
   const [title, setTitle] = useState("");
   const [language, setLanguage] = useState("");
   const [tags, setTags] = useState("");
@@ -51,23 +55,26 @@ const Create = () => {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
-      <Text style={styles.heading}>Create Snippet</Text>
+    <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
+      <Text style={[styles.heading, { color: colors.text }]}>Create Snippet</Text>
 
-      <Text style={styles.label}>Title</Text>
+      <Text style={[styles.label, { color: colors.text }]}>Title</Text>
       <TextInput
         placeholder="Enter snippet title"
+        placeholderTextColor={colors.secondary}
         value={title}
         onChangeText={setTitle}
-        style={styles.input}
+        style={[styles.input, { backgroundColor: colors.card, color: colors.text, borderColor: colors.secondary }]}
       />
 
-      <Text style={styles.label}>Language</Text>
+      <Text style={[styles.label, { color: colors.text }]}>Language</Text>
 
-      <View style={styles.pickerContainer}>
+      <View style={[styles.pickerContainer, { borderColor: colors.secondary, backgroundColor: colors.card }]}>
         <Picker
           selectedValue={language}
           onValueChange={(itemValue) => setLanguage(itemValue)}
+          style={{ color: colors.text }}
+          dropdownIconColor={colors.secondary}
         >
           <Picker.Item label="Select Language" value="" />
           <Picker.Item label="JavaScript" value="JavaScript" />
@@ -88,26 +95,28 @@ const Create = () => {
         </Picker>
       </View>
 
-      <Text style={styles.label}>Tags</Text>
+      <Text style={[styles.label, { color: colors.text }]}>Tags</Text>
       <TextInput
         placeholder="react, hooks, expo"
+        placeholderTextColor={colors.secondary}
         value={tags}
         onChangeText={setTags}
-        style={styles.input}
+        style={[styles.input, { backgroundColor: colors.card, color: colors.text, borderColor: colors.secondary }]}
       />
 
-      <Text style={styles.label}>Code</Text>
+      <Text style={[styles.label, { color: colors.text }]}>Code</Text>
       <TextInput
         placeholder="Paste or type your code here..."
+        placeholderTextColor={colors.secondary}
         value={code}
         onChangeText={setCode}
         multiline
         textAlignVertical="top"
-        style={[styles.input, styles.codeInput]}
+        style={[styles.input, styles.codeInput, { backgroundColor: colors.card, color: colors.text, borderColor: colors.secondary }]}
       />
 
       <View style={styles.switchContainer}>
-        <Text style={styles.label}>Favorite</Text>
+        <Text style={[styles.label, { color: colors.text }]}>Favorite</Text>
         <Switch value={favorite} onValueChange={setFavorite} />
       </View>
 

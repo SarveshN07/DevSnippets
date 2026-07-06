@@ -1,5 +1,7 @@
 import EmptyList from "@/components/EmptyList";
 import SnippetCard from "@/components/SnippetCard";
+import { Colors } from "@/constants/Colors";
+import { useTheme } from "@/context/ThemeContext";
 import {
   getFavoriteSnippets,
   toggleFavorite,
@@ -11,6 +13,8 @@ import { FlatList, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const Favorites = () => {
+  const { theme } = useTheme();
+  const colors = Colors[theme];
   const [snippets, setSnippets] = useState<Snippet[]>([]);
 
   useFocusEffect(
@@ -21,9 +25,9 @@ const Favorites = () => {
   );
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
       <View style={styles.content}>
-        <Text style={styles.title}>Favorites</Text>
+        <Text style={[styles.title, { color: colors.text }]}>Favorites</Text>
 
         <FlatList
           data={snippets}
@@ -32,11 +36,13 @@ const Favorites = () => {
             <EmptyList
               title="No Favorites Yet"
               message="Mark snippets as favorites to see them here."
+              theme={theme}
             />
           }
           renderItem={({ item }) => (
             <SnippetCard
               snippet={item}
+              theme={theme}
               onPress={() => {
                 router.push(`/snippets/${item.id}`);
               }}

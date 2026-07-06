@@ -1,3 +1,6 @@
+import { Colors } from "@/constants/Colors";
+import { useTheme } from "@/context/ThemeContext";
+import { exportSnippet } from "@/services/export.services";
 import { deleteSnippet, getSnippetById } from "@/services/snippet.service";
 import { Snippet } from "@/types/snippet";
 import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
@@ -14,7 +17,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 const SnippetDetails = () => {
   const { id } = useLocalSearchParams<{ id: string }>();
-
+  const { theme } = useTheme();
+  const colors = Colors[theme];
   const [snippet, setSnippet] = useState<Snippet | null>(null);
 
   useFocusEffect(
@@ -28,9 +32,9 @@ const SnippetDetails = () => {
 
   if (!snippet) {
     return (
-      <SafeAreaView style={styles.container}>
+      <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
         <View style={styles.center}>
-          <Text style={styles.notFound}>Snippet not found.</Text>
+          <Text style={[styles.notFound, { color: colors.text }]}>Snippet not found.</Text>
         </View>
       </SafeAreaView>
     );
@@ -62,10 +66,40 @@ const SnippetDetails = () => {
       ],
     );
   };
+
+  const handleExport = () => {
+    Alert.alert("Export Snippet", "Choose a file format", [
+      {
+        text: ".txt",
+        onPress: () => {
+          exportSnippet(snippet, "txt");
+          Alert.alert("Success", "Snippet exported as .txt");
+        },
+      },
+      {
+        text: ".js",
+        onPress: () => {
+          exportSnippet(snippet, "js");
+          Alert.alert("Success", "Snippet exported as .js");
+        },
+      },
+      {
+        text: ".json",
+        onPress: () => {
+          exportSnippet(snippet, "json");
+          Alert.alert("Success", "Snippet exported as .json");
+        },
+      },
+      {
+        text: "Cancel",
+        style: "cancel",
+      },
+    ]);
+  };
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
       <ScrollView contentContainerStyle={styles.content}>
-        <Text style={styles.title}>{snippet.title}</Text>
+        <Text style={[styles.title, { color: colors.text }]}>{snippet.title}</Text>
 
         <View style={styles.languageBadge}>
           <Text style={styles.language}>{snippet.language}</Text>
@@ -75,8 +109,8 @@ const SnippetDetails = () => {
           {snippet.tags.map((tag) => `#${tag}`).join("  ")}
         </Text>
 
-        <View style={styles.codeContainer}>
-          <Text style={styles.code}>{snippet.code}</Text>
+        <View style={[styles.codeContainer, { backgroundColor: colors.card }]}>
+          <Text style={[styles.code, { color: colors.text }]}>{snippet.code}</Text>
         </View>
 
         <Pressable
@@ -93,9 +127,13 @@ const SnippetDetails = () => {
           <Text style={styles.buttonText}>Delete</Text>
         </Pressable>
 
+        <Pressable style={styles.button} onPress={handleExport}>
+          <Text style={styles.buttonText}>Export</Text>
+        </Pressable>
+
         <Pressable
           style={styles.button}
-          onPress={() => Alert.alert("AI", "AI Explanation coming soon!")}
+          onPress={() => router.push(`/ai/${id}`)}
         >
           <Text style={styles.buttonText}>Explain with AI</Text>
         </Pressable>
